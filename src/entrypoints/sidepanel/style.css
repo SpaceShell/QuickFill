@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@layer components {
+  .secondary-text {
+    @apply text-stone-600 text-sm;
+  }
+  .label {
+    @apply text-stone-600;
+  }
+}
