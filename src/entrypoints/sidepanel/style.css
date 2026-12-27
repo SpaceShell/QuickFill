@@ -2,9 +2,16 @@
 
 @layer components {
   .secondary-text {
-    @apply text-stone-600 text-sm;
+    @apply text-stone-600 text-sm font-normal;
   }
   .label {
-    @apply text-stone-600;
+    @apply text-stone-600 text-sm;
   }
+  .icon-button {
+    @apply h-fit p-1.5 hover:bg-dark-blue hover:text-white;
+  }
+}
+
+@utility bg-dark-blue {
+  @apply bg-[#0E1956];
 }

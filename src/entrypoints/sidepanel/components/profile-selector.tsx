@@ -13,7 +13,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ProfileProvider, useProfile } from "@/contexts/profile-context";
+import { ProfileProvider, useProfile } from "@/components/contexts/profile-context";
 
 export interface Profile {
   value: string;

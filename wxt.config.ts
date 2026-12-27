@@ -9,6 +9,9 @@ export default defineConfig({
   }),
   srcDir: 'src',
   manifest: {
-    permissions: ["storage"],
+    permissions: ["sidePanel", "storage", "scripting", "tabs"],
+    host_permissions: [
+      '<all_urls>',
+    ],
   }
 });
