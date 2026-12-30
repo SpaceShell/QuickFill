@@ -3,5 +3,5 @@ export type Field = {
     element: string,
     type: string,
     label: string,
-    current_value: string,
+    initialValue: string,
 }

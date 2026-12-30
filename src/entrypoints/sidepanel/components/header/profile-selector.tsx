@@ -2,7 +2,6 @@ import { useState } from "react";
 import { ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,12 +12,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ProfileProvider, useProfile } from "@/components/contexts/profile-context";
-
-export interface Profile {
-  value: string;
-  label: string;
-}
+import { useProfile } from "@/components/contexts/profile-context";
 
 type ProfileSelectorProps = {
   profiles: Profile[];

@@ -9,9 +9,20 @@ import {
 } from 'react';
 import { storage } from '#imports';
 
+export type savedField = {
+  label: string,
+  fieldValue: string,
+  type: string,
+  keyTerms: string[],
+  similarQuestions: string[],
+  similarResponses: string[],
+  id: string,
+}
+
 export interface Profile {
   label: string;
   value: string;
+  savedFields: savedField[];
 }
 
 // Type for local store
@@ -26,28 +37,33 @@ interface ProfileContextType {
   activeProfile: Profile;
   selectProfile: (value: string) => void;
   setProfiles: Dispatch<SetStateAction<Profile[]>>;
+  saveFieldToProfile: (savedField: savedField) => void;
 }
 
-const DEFAULT_PROFILE: Profile = { label: 'Default', value: 'default' };
+const DEFAULT_PROFILE: Profile = { label: 'Default', value: 'default', savedFields: [] };
 
 const ProfileContext = createContext<ProfileContextType | null>(null);
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
-  const [profiles, setProfiles] = useState<Profile[]>([DEFAULT_PROFILE]);
   const [activeProfile, setActiveProfile] = useState<Profile>(DEFAULT_PROFILE);
+  const [profiles, setProfiles] = useState<Profile[]>([activeProfile]);
 
   useEffect(() => {
     const fetchProfiles = async () => {
       const storedProfiles = await storage.getItem<StoredProfiles>('local:profiles');
 
       if (storedProfiles) {
+        if (!Array.isArray(storedProfiles.activeProfile.savedFields)) {
+          storedProfiles.activeProfile.savedFields = [];
+        }
+
         setProfiles(storedProfiles.profiles);
         setActiveProfile(storedProfiles.activeProfile);
       } else {
         // New user, set up default
         const newUserProfiles: StoredProfiles = {
-          profiles: [DEFAULT_PROFILE],
-          activeProfile: DEFAULT_PROFILE,
+          profiles: profiles,
+          activeProfile: activeProfile,
         };
         await storage.setItem<StoredProfiles>('local:profiles', newUserProfiles);
         // setProfiles(newUserProfiles.profiles);
@@ -63,15 +79,42 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     if (selectedProfile) {
         setActiveProfile(selectedProfile);
         await storage.setItem<StoredProfiles>('local:profiles', {
-        profiles,
+        profiles: profiles,
         activeProfile: selectedProfile,
         });
     }
   };
 
+  const saveFieldToProfile = async (savedField: savedField) => {
+    // Save new field to current active profile in both current and all logged profiles.
+    const updatedActiveProfile: Profile = {
+      ...activeProfile,
+      savedFields: [...activeProfile.savedFields, savedField],
+    }
+
+    const selectedProfile: Profile | undefined = profiles.find((p) => p.value === activeProfile.value);
+    let updatedProfiles: Profile[] = profiles;
+    if (selectedProfile) {
+      updatedProfiles = (
+        profiles.map((prevProfile: Profile) => (
+            prevProfile.value == selectedProfile.value ? updatedActiveProfile : prevProfile
+        ))
+      )
+    }
+    setActiveProfile(updatedActiveProfile);
+    if (selectedProfile) {
+      setProfiles(updatedProfiles);
+    }
+
+    await storage.setItem<StoredProfiles>('local:profiles', {
+      profiles: updatedProfiles,
+      activeProfile: updatedActiveProfile,
+    });
+  }
+
   return (
     <ProfileContext.Provider
-      value={{ profiles, activeProfile, selectProfile, setProfiles }}
+      value={{ profiles, activeProfile, selectProfile, setProfiles, saveFieldToProfile }}
     >
       {children}
     </ProfileContext.Provider>

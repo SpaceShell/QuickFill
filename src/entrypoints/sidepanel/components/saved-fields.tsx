@@ -1,11 +1,11 @@
+import { useProfile, type savedField } from "@/components/contexts/profile-context";
 import { Badge } from "@/components/ui/badge";
 import { ClipboardPen } from "lucide-react";
+import { SavedField } from "./fields-detected/saved-field";
 
-interface SavedFieldsProps {
-  count?: number;
-}
+export function SavedFields() {
+  const {activeProfile} = useProfile();
 
-export function SavedFields({ count = 0 }: SavedFieldsProps) {
   return (
     <section className="flex flex-1 flex-col">
       <div className="flex items-center justify-between">
@@ -14,11 +14,13 @@ export function SavedFields({ count = 0 }: SavedFieldsProps) {
           variant="secondary"
           className="h-fit w-fit justify-center rounded-full px-2 text-sm bg-stone-100"
         >
-          {count}
+          {activeProfile.savedFields.length}
         </Badge>
       </div>
 
-      {count === 0 && (
+      {
+      !activeProfile.savedFields 
+      ? 
         <div className="mt-10 flex flex-col gap-2 items-center text-center">
           <ClipboardPen/>
           <p className="text-sm font-semibold text-foreground">
@@ -29,7 +31,11 @@ export function SavedFields({ count = 0 }: SavedFieldsProps) {
             your responses for next time.
           </p>
         </div>
-      )}
+      :
+        activeProfile.savedFields.map((savedField: savedField, i: number) => (
+          <SavedField key={i} field={savedField}/>
+        ))
+      }
     </section>
   );
 }

@@ -8,9 +8,10 @@ type InputFieldProps = {
   description: string,
   placeholder?: string,
   defaultValue?: string,
+  updateSubmission?: (value: string) => void,
 }
 
-export function InputField({label, id, description, placeholder, defaultValue} : InputFieldProps) {
+export function InputField({label, id, description, placeholder, defaultValue, updateSubmission} : InputFieldProps) {
   return (
     <Field className="flex flex-col gap-1.5">
       <FieldLabel htmlFor={id}>
@@ -25,6 +26,7 @@ export function InputField({label, id, description, placeholder, defaultValue} :
         required
         className="border-1 border-stone-400"
         defaultValue={defaultValue}
+        onChange={(e) => updateSubmission && updateSubmission(e.target.value)}
       />
     </Field>
   );

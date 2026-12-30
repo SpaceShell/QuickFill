@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Separator } from "@/components/ui/separator";
-import { SidebarHeader } from "./components/sidebar-header";
+import { SidebarHeader } from "./components/header/sidebar-header";
 import { SavedFields } from "./components/saved-fields";
 import { ProfileProvider } from "@/components/contexts/profile-context";
 import { NewFieldsFound } from "./components/new-fields-found";
@@ -49,7 +49,7 @@ export default function MainScreen() {
               element: "input",
               type: input.type,
               label: label_info[input.id] ?? "",
-              current_value: input.value,
+              initialValue: input.value,
             };
             allFields.push(fieldInfo);
           }
@@ -73,7 +73,7 @@ export default function MainScreen() {
       <aside className="flex min-h-screen w-full flex-col gap-3">
         <SidebarHeader onOpenSettings={() => console.log("Open settings")} />
         <div className="px-4 py-3 flex flex-col gap-7">
-          <SavedFields count={0} />
+          <SavedFields />
           <Separator className="h-0.25 bg-stone-200" />
           <NewFieldsFound newFields={newFields} />
         </div>

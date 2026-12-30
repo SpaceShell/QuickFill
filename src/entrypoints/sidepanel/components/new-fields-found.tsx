@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { type Field } from "@/components/types/form";
-import { NewField } from "./new-field";
+import { NewField } from "./fields-detected/new-field";
 
 
 type NewFieldsFoundProps = {
@@ -21,8 +21,8 @@ export function NewFieldsFound({ newFields }: NewFieldsFoundProps) {
       </div>
       <div className="flex flex-col gap-2">
 				{
-					newFields.map((field, i) => (
-						<NewField key={i} field={field}/>
+					newFields.map((field) => (
+						<NewField key={field.id + field.initialValue} field={field}/>
 					))
 				}
       </div>
